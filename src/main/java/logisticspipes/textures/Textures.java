@@ -99,6 +99,8 @@ public class Textures {
     public static TextureType LOGISTICSPIPE_LIQUID_EXTRACTOR = Textures.empty;
     public static TextureType LOGISTICSPIPE_LIQUID_SATELLITE = Textures.empty;
     public static TextureType LOGISTICSPIPE_OPAQUE_TEXTURE = Textures.empty;
+    public static TextureType LOGISTICSPIPE_ADVANCED_CRAFTING_TEXTURE = Textures.empty;
+    public static TextureType LOGISTICSPIPE_RESULT_TEXTURE = Textures.empty;
 
     public static SmallTextureType LOGISTICSPIPE_BASIC_TRANSPORT_TEXTURE = Textures.smallEmpty;
 
@@ -142,6 +144,8 @@ public class Textures {
     public static String LOGISTICSPIPE_DESTINATION_TEXTURE_FILE = "pipes/destination";
     public static String LOGISTICSPIPE_CRAFTERMK3_TEXTURE_FILE = "pipes/crafting_mk3";
     public static String LOGISTICSPIPE_FIREWALL_TEXTURE_FILE = "pipes/firewall";
+    public static String LOGISTICSPIPE_ADVANCED_CRAFTING_TEXTURE_FILE = "pipes/advanced_crafting";
+    public static String LOGISTICSPIPE_RESULT_TEXTURE_FILE = "pipes/result";
 
     // Fluid Pipes
     public static String LOGISTICSPIPE_LIQUID_CONNECTOR_TEXTURE_FILE = "pipes/liquid_connector";
@@ -301,6 +305,13 @@ public class Textures {
         Textures.LOGISTICSPIPE_FIREWALL_TEXTURE = registerTexture(
                 par1IIconRegister,
                 Textures.LOGISTICSPIPE_FIREWALL_TEXTURE_FILE);
+        Textures.LOGISTICSPIPE_ADVANCED_CRAFTING_TEXTURE = registerTexture(
+                par1IIconRegister,
+                Textures.LOGISTICSPIPE_ADVANCED_CRAFTING_TEXTURE_FILE);
+        Textures.LOGISTICSPIPE_RESULT_TEXTURE = registerTexture(
+                par1IIconRegister,
+                Textures.LOGISTICSPIPE_RESULT_TEXTURE_FILE);
+
         // Fluid
         Textures.LOGISTICSPIPE_LIQUID_TEXTURE = registerTexture(
                 par1IIconRegister,

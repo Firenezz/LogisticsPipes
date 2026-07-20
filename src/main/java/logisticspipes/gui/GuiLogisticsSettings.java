@@ -39,6 +39,7 @@ public class GuiLogisticsSettings extends LogisticsBaseTabGuiScreen {
         private GuiCheckBox useVBORendererButton;
         private GuiCheckBox useNewRendererButton;
         private GuiCheckBox useFallbackRendererButton;
+        private GuiCheckBox renderItemsAsPackagesButton;
 
         private PipeRenderSettings() {}
 
@@ -49,7 +50,7 @@ public class GuiLogisticsSettings extends LogisticsBaseTabGuiScreen {
                 renderDistance = new SearchBar(fontRendererObj, getBaseScreen(), 15, 95, 30, 15, false, true, true);
                 renderDistance.searchinput1 = config.getRenderPipeDistance() + "";
             }
-            renderDistance.reposition(15, 94, 30, 15);
+            renderDistance.reposition(15, 100, 30, 15);
             if (contentRenderDistance == null) {
                 contentRenderDistance = new SearchBar(
                         fontRendererObj,
@@ -63,13 +64,15 @@ public class GuiLogisticsSettings extends LogisticsBaseTabGuiScreen {
                         true);
                 contentRenderDistance.searchinput1 = config.getRenderPipeContentDistance() + "";
             }
-            contentRenderDistance.reposition(15, 114, 30, 15);
+            contentRenderDistance.reposition(15, 118, 30, 15);
             useNewRendererButton = (GuiCheckBox) addButton(
-                    new GuiCheckBox(0, guiLeft + 15, guiTop + 30, 16, 16, config.isUseNewRenderer()));
+                    new GuiCheckBox(0, guiLeft + 15, guiTop + 25, 16, 16, config.isUseNewRenderer()));
             useVBORendererButton = (GuiCheckBox) addButton(
-                    new GuiCheckBox(0, guiLeft + 15, guiTop + 50, 16, 16, config.isUseVBORenderer()));
+                    new GuiCheckBox(0, guiLeft + 15, guiTop + 43, 16, 16, config.isUseVBORenderer()));
             useFallbackRendererButton = (GuiCheckBox) addButton(
-                    new GuiCheckBox(0, guiLeft + 15, guiTop + 70, 16, 16, config.isUseFallbackRenderer()));
+                    new GuiCheckBox(0, guiLeft + 15, guiTop + 61, 16, 16, config.isUseFallbackRenderer()));
+            renderItemsAsPackagesButton = (GuiCheckBox) addButton(
+                    new GuiCheckBox(0, guiLeft + 15, guiTop + 79, 16, 16, config.isRenderItemsAsPackages()));
         }
 
         @Override
@@ -100,17 +103,21 @@ public class GuiLogisticsSettings extends LogisticsBaseTabGuiScreen {
             if (button == useFallbackRendererButton) {
                 useFallbackRendererButton.change();
             }
+            if (button == renderItemsAsPackagesButton) {
+                renderItemsAsPackagesButton.change();
+            }
         }
 
         @Override
         public void renderForgroundContent() {
             renderDistance.renderSearchBar();
             contentRenderDistance.renderSearchBar();
-            fontRendererObj.drawString(StringUtils.translate(PREFIX + "pipenewrenderer"), 38, 34, 0x404040);
-            fontRendererObj.drawString(StringUtils.translate(PREFIX + "pipevborenderer"), 38, 54, 0x404040);
-            fontRendererObj.drawString(StringUtils.translate(PREFIX + "pipefallbackrenderer"), 38, 74, 0x404040);
-            fontRendererObj.drawString(StringUtils.translate(PREFIX + "piperenderdistance"), 53, 98, 0x404040);
-            fontRendererObj.drawString(StringUtils.translate(PREFIX + "pipecontentrenderdistance"), 53, 118, 0x404040);
+            fontRendererObj.drawString(StringUtils.translate(PREFIX + "pipenewrenderer"), 38, 29, 0x404040);
+            fontRendererObj.drawString(StringUtils.translate(PREFIX + "pipevborenderer"), 38, 47, 0x404040);
+            fontRendererObj.drawString(StringUtils.translate(PREFIX + "pipefallbackrenderer"), 38, 65, 0x404040);
+            fontRendererObj.drawString(StringUtils.translate(PREFIX + "pipepackagesrenderer"), 38, 83, 0x404040);
+            fontRendererObj.drawString(StringUtils.translate(PREFIX + "piperenderdistance"), 53, 104, 0x404040);
+            fontRendererObj.drawString(StringUtils.translate(PREFIX + "pipecontentrenderdistance"), 53, 122, 0x404040);
         }
 
         @Override
@@ -137,6 +144,7 @@ public class GuiLogisticsSettings extends LogisticsBaseTabGuiScreen {
             config.setUseNewRenderer(useNewRendererButton.getState());
             config.setUseVBORenderer(useVBORendererButton.getState());
             config.setUseFallbackRenderer(useFallbackRendererButton.getState());
+            config.setRenderItemsAsPackages(renderItemsAsPackagesButton.getState());
             config.sendUpdate();
         }
     }

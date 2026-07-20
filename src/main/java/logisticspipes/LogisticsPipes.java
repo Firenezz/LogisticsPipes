@@ -65,37 +65,7 @@ import logisticspipes.logistics.LogisticsManager;
 import logisticspipes.network.GuiHandler;
 import logisticspipes.network.NewGuiHandler;
 import logisticspipes.network.PacketHandler;
-import logisticspipes.pipes.PipeBlockRequestTable;
-import logisticspipes.pipes.PipeFluidBasic;
-import logisticspipes.pipes.PipeFluidExtractor;
-import logisticspipes.pipes.PipeFluidInsertion;
-import logisticspipes.pipes.PipeFluidProvider;
-import logisticspipes.pipes.PipeFluidRequestLogistics;
-import logisticspipes.pipes.PipeFluidSatellite;
-import logisticspipes.pipes.PipeFluidSupplierMk2;
-import logisticspipes.pipes.PipeItemsApiaristAnalyser;
-import logisticspipes.pipes.PipeItemsApiaristSink;
-import logisticspipes.pipes.PipeItemsBasicLogistics;
-import logisticspipes.pipes.PipeItemsCraftingLogistics;
-import logisticspipes.pipes.PipeItemsCraftingLogisticsMk2;
-import logisticspipes.pipes.PipeItemsCraftingLogisticsMk3;
-import logisticspipes.pipes.PipeItemsFirewall;
-import logisticspipes.pipes.PipeItemsFluidSupplier;
-import logisticspipes.pipes.PipeItemsInvSysConnector;
-import logisticspipes.pipes.PipeItemsProviderLogistics;
-import logisticspipes.pipes.PipeItemsProviderLogisticsMk2;
-import logisticspipes.pipes.PipeItemsRemoteOrdererLogistics;
-import logisticspipes.pipes.PipeItemsRequestLogistics;
-import logisticspipes.pipes.PipeItemsRequestLogisticsMk2;
-import logisticspipes.pipes.PipeItemsSatelliteLogistics;
-import logisticspipes.pipes.PipeItemsSupplierLogistics;
-import logisticspipes.pipes.PipeItemsSystemDestinationLogistics;
-import logisticspipes.pipes.PipeItemsSystemEntranceLogistics;
-import logisticspipes.pipes.PipeLogisticsChassiMk1;
-import logisticspipes.pipes.PipeLogisticsChassiMk2;
-import logisticspipes.pipes.PipeLogisticsChassiMk3;
-import logisticspipes.pipes.PipeLogisticsChassiMk4;
-import logisticspipes.pipes.PipeLogisticsChassiMk5;
+import logisticspipes.pipes.*;
 import logisticspipes.pipes.basic.CoreRoutedPipe;
 import logisticspipes.pipes.basic.CoreUnroutedPipe;
 import logisticspipes.pipes.basic.LogisticsBlockGenericPipe;
@@ -241,6 +211,8 @@ public class LogisticsPipes {
     public static Item LogisticsDestinationPipe;
     public static Item LogisticsFirewallPipe;
     public static Item logisticsRequestTable;
+    public static Item LogisticsAdvancedCraftingPipe;
+    public static Item LogisticsResultPipe;
 
     // Logistics Apiarist's Pipes
     public static Item LogisticsApiaristAnalyzerPipe;
@@ -669,6 +641,11 @@ public class LogisticsPipes {
                 "Crafting Logistics Pipe MK3",
                 side);
         LogisticsPipes.LogisticsFirewallPipe = createPipe(PipeItemsFirewall.class, "Firewall Logistics Pipe", side);
+        LogisticsPipes.LogisticsAdvancedCraftingPipe = createPipe(
+                PipeAdvancedCraftingLogistics.class,
+                "Advanced Crafting Logistics Pipe",
+                side);
+        LogisticsPipes.LogisticsResultPipe = createPipe(PipeResultLogistics.class, "Result Logistics Pipe", side);
 
         LogisticsPipes.LogisticsFluidSupplierPipeMk1 = createPipe(
                 PipeItemsFluidSupplier.class,

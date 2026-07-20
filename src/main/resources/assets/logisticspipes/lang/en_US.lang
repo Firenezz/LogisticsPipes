@@ -71,6 +71,14 @@ item.PipeItemsCraftingLogisticsMk3.tip3= - Attaches to an Automatic Crafting Tab
 item.PipeItemsCraftingLogisticsMk3.tip4= - Automatically crafts the item inside when requested.
 item.PipeItemsCraftingLogisticsMk3.tip5= - Can use a satelite pipe to send inputs elsewhere.
 
+item.PipeAdvancedCraftingLogistics=Advanced Crafting Logistics Pipe
+item.PipeAdvancedCraftingLogistics.name=Advanced Crafting Logistics Pipe
+item.PipeAdvancedCraftingLogistics.tip1=Type: Active Requester + Source
+item.PipeAdvancedCraftingLogistics.tip2= - Stores up to 36 craft templates on the pipe.
+item.PipeAdvancedCraftingLogistics.tip3= - Blocking mode enabled by default.
+item.PipeResultLogistics=Result Logistics Pipe
+item.PipeResultLogistics.name=Result Logistics Pipe
+
 item.PipeItemsSatelliteLogistics=Satellite Logistics Pipe
 item.PipeItemsSatelliteLogistics.name=Satellite Logistics Pipe
 item.PipeItemsSatelliteLogistics.tip1=Type: Active request destination
@@ -538,5 +546,6 @@ gui.networkstatistics.ItemDisplay=Page %s / %s
 gui.settings.pipenewrenderer=Use New Renderer
 gui.settings.pipevborenderer=Use VBO Renderer (experimental)
 gui.settings.pipefallbackrenderer=Use Fallback Renderer
+gui.settings.pipepackagesrenderer=Render Items as Packages
 gui.settings.piperenderdistance=Max. Distance for new Renderer
 gui.settings.pipecontentrenderdistance=Max. Distance for Pipe Content

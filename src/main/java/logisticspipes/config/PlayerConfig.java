@@ -43,6 +43,9 @@ public class PlayerConfig {
     private boolean useFallbackRenderer = true;
 
     @Getter
+    private boolean renderItemsAsPackages = false;
+
+    @Getter
     private int renderPipeDistance = 48;
 
     @Getter
@@ -72,6 +75,10 @@ public class PlayerConfig {
         useFallbackRenderer = flag;
     }
 
+    public void setRenderItemsAsPackages(boolean flag) {
+        renderItemsAsPackages = flag;
+    }
+
     public void setRenderPipeDistance(int dist) {
         renderPipeDistance = dist;
     }
@@ -90,6 +97,7 @@ public class PlayerConfig {
         data.writeBoolean(useFallbackRenderer);
         data.writeInt(renderPipeDistance);
         data.writeInt(renderPipeContentDistance);
+        data.writeBoolean(renderItemsAsPackages);
     }
 
     public void readData(LPDataInputStream data) throws IOException {
@@ -98,6 +106,9 @@ public class PlayerConfig {
         useFallbackRenderer = data.readBoolean();
         renderPipeDistance = data.readInt();
         renderPipeContentDistance = data.readInt();
+        if (data.available() > 0) {
+            renderItemsAsPackages = data.readBoolean();
+        }
         isUninitialised = false;
     }
 
@@ -162,6 +173,7 @@ public class PlayerConfig {
         renderPipeDistance = lpUserData.getInteger("renderPipeDistance");
         renderPipeContentDistance = lpUserData.getInteger("renderPipeContentDistance");
         useFallbackRenderer = lpUserData.getBoolean("useFallbackRenderer");
+        renderItemsAsPackages = lpUserData.getBoolean("renderItemsAsPackages");
         isUninitialised = false;
     }
 
@@ -180,6 +192,7 @@ public class PlayerConfig {
         lpUserData.setBoolean("useNewRenderer", useNewRenderer);
         lpUserData.setBoolean("useVBORenderer", useVBORenderer);
         lpUserData.setBoolean("useFallbackRenderer", useFallbackRenderer);
+        lpUserData.setBoolean("renderItemsAsPackages", renderItemsAsPackages);
         lpUserData.setInteger("renderPipeDistance", renderPipeDistance);
         lpUserData.setInteger("renderPipeContentDistance", renderPipeContentDistance);
         if (playerIdent.getId() != null && playerIdent.getUsername() != null && !playerIdent.getUsername().isEmpty()) {
@@ -228,6 +241,7 @@ public class PlayerConfig {
         playerConfig.useNewRenderer = useNewRenderer;
         playerConfig.useVBORenderer = useVBORenderer;
         playerConfig.useFallbackRenderer = useFallbackRenderer;
+        playerConfig.renderItemsAsPackages = renderItemsAsPackages;
         playerConfig.isUninitialised = false;
     }
 

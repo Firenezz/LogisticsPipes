@@ -62,6 +62,7 @@ public class LogisticsRenderPipe extends TileEntitySpecialRenderer {
 
     private static final int LIQUID_STAGES = 40;
     private static final int MAX_ITEMS_TO_RENDER = 10;
+    private static final int MAX_ITEMS_TO_RENDER_PACKAGES = 64;
     private static final ResourceLocation SIGN = new ResourceLocation("textures/entity/sign.png");
 
     public static LogisticsNewRenderPipe secondRenderer = new LogisticsNewRenderPipe();
@@ -135,8 +136,11 @@ public class LogisticsRenderPipe extends TileEntitySpecialRenderer {
         GL11.glPushMatrix();
 
         int count = 0;
+        int maxItems = LogisticsRenderPipe.config.isRenderItemsAsPackages()
+                ? LogisticsRenderPipe.MAX_ITEMS_TO_RENDER_PACKAGES
+                : LogisticsRenderPipe.MAX_ITEMS_TO_RENDER;
         for (LPTravelingItem item : pipe.transport.items) {
-            if (count >= LogisticsRenderPipe.MAX_ITEMS_TO_RENDER) {
+            if (count >= maxItems) {
                 break;
             }
 
@@ -229,8 +233,17 @@ public class LogisticsRenderPipe extends TileEntitySpecialRenderer {
 
     public void doRenderItem(ItemIdentifierStack itemIdentifierStack, World worldObj, double x, double y, double z,
             float renderScale, double boxScale, float partialTickTime) {
-        if (LogisticsRenderPipe.config.isUseNewRenderer() && boxScale != 0.0) {
-            LogisticsRenderPipe.boxRenderer.doRenderItem(itemIdentifierStack, x, y, z, boxScale);
+        boolean packagesOnly = LogisticsRenderPipe.config.isRenderItemsAsPackages();
+        boolean canRenderBox = LogisticsRenderPipe.config.isUseNewRenderer();
+
+        if (canRenderBox && (boxScale != 0.0 || packagesOnly)) {
+            double scale = boxScale != 0.0 ? boxScale : 1.0;
+            // Hide item-specific contents (e.g. fluid fill) when forcing package form
+            LogisticsRenderPipe.boxRenderer.doRenderItem(packagesOnly ? null : itemIdentifierStack, x, y, z, scale);
+        }
+
+        if (packagesOnly && canRenderBox) {
+            return;
         }
 
         GL11.glPushMatrix();

@@ -379,13 +379,16 @@ public class ModuleCrafter extends LogisticsGuiModule implements ICraftItems, IH
                 }
             }
         }
-        remaining -= root.getAllPromissesFor(this, getConfiguredCraftResult().getItem());
+        ItemIdentifierStack resultStack = getResultStackForRequest(requestedItem);
+        if (resultStack == null) {
+            return;
+        }
+        remaining -= root.getAllPromissesFor(this, resultStack.getItem());
         if (remaining < 1) {
             return;
         }
         if (this.getUpgradeManager().isFuzzyUpgrade() && outputFuzzyFlags.getBitSet().nextSetBit(0) != -1) {
-            DictResource dict = new DictResource(getConfiguredCraftResult(), null)
-                    .loadFromBitSet(outputFuzzyFlags.getBitSet());
+            DictResource dict = new DictResource(resultStack, null).loadFromBitSet(outputFuzzyFlags.getBitSet());
             LogisticsExtraDictPromise promise = new LogisticsExtraDictPromise(
                     dict,
                     Math.min(remaining, tree.getMissingAmount()),
@@ -394,7 +397,7 @@ public class ModuleCrafter extends LogisticsGuiModule implements ICraftItems, IH
             tree.addPromise(promise);
         } else {
             LogisticsExtraPromise promise = new LogisticsExtraPromise(
-                    getConfiguredCraftResult().getItem(),
+                    resultStack.getItem(),
                     Math.min(remaining, tree.getMissingAmount()),
                     this,
                     true);
@@ -1095,6 +1098,13 @@ public class ModuleCrafter extends LogisticsGuiModule implements ICraftItems, IH
         return _dummyInventory.getIDStackInSlot(slotnr);
     }
 
+    protected ItemIdentifierStack getResultStackForRequest(IResource requestedItem) {
+        if (!canCraft(requestedItem)) {
+            return null;
+        }
+        return getConfiguredCraftResult();
+    }
+
     public FluidIdentifier getFluidMaterial(int slotnr) {
         ItemIdentifierStack stack = _liquidInventory.getIDStackInSlot(slotnr);
         if (stack == null) {
@@ -1338,6 +1348,7 @@ public class ModuleCrafter extends LogisticsGuiModule implements ICraftItems, IH
         waitingForCraft = false;
 
         if (!_service.getItemOrderManager().hasOrders(ResourceType.CRAFTING, ResourceType.EXTRA)) {
+            onCraftingOrdersCleared();
             if (getUpgradeManager().getCrafterCleanup() > 0) {
                 List<AdjacentTile> crafters = locateCrafters();
                 ItemStack extracted = null;
@@ -1362,6 +1373,8 @@ public class ModuleCrafter extends LogisticsGuiModule implements ICraftItems, IH
         }
 
         waitingForCraft = true;
+
+        updateCraftingDispatch();
 
         List<AdjacentTile> crafters = locateCrafters();
         if (crafters.size() < 1) {
@@ -1718,6 +1731,10 @@ public class ModuleCrafter extends LogisticsGuiModule implements ICraftItems, IH
     public void toogleCleaupMode() {
         cleanupModeIsExclude = !cleanupModeIsExclude;
     }
+
+    protected void onCraftingOrdersCleared() {}
+
+    protected void updateCraftingDispatch() {}
 
     @Override
     public void startHUDWatching() {
